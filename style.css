@@ -1,0 +1,89 @@
+
+body {
+    margin: 0;
+    background: radial-gradient(circle at bottom, #020024, #000);
+    overflow: hidden;
+    font-family: system-ui, sans-serif;
+}
+
+canvas {
+    position: fixed;
+    inset: 0;
+}
+
+.launcher {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 18px;
+    height: 45px;
+    background: linear-gradient(#ff4d4d, #ffa500);
+    border-radius: 5px;
+    cursor: pointer;
+    z-index: 10;
+}
+
+/* container fills screen and centers content */
+.message-container {
+    position: fixed;
+    inset: 0; /* top:0; right:0; bottom:0; left:0 */
+    display: flex;
+    justify-content: center; /* horizontal center */
+    align-items: center;     /* vertical center */
+    padding: 0 20px;         /* small side padding */
+    pointer-events: none;     /* allows clicking fireworks behind */
+    z-index: 5;
+}
+
+/* message styling */
+.message {
+    font-family: "Dancing Script", cursive;
+    font-size: clamp(1rem, 3.2vw, 1.8rem);
+    font-weight: 500;
+    line-height: 1.5;
+    text-align: justify;
+    text-align-last: center;
+
+    color: #e9dcff;
+
+    text-shadow:
+        0 0 6px rgba(190, 130, 255, 0.5),
+        0 0 14px rgba(160, 90, 255, 0.35);
+
+    background: rgba(90, 40, 140, 0.22);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 22px 20px;
+    border: 1px solid rgba(200, 160, 255, 0.18);
+
+    opacity: 0;
+    transition: opacity 1.6s ease, transform 1.6s ease;
+}
+
+.message.show {
+    opacity: 1;
+    transform: none; /* remove translateY since flex centers it */
+}
+
+.highlight {
+    color: #f5ecff;
+    font-weight: 600;
+}
+
+
+.message.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+
+.message.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+.show {
+    opacity: 1;
+}
